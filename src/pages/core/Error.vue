@@ -4,7 +4,7 @@
         <v-layout align-center justify-center row>
           <div class="text-md-center">
             <h1 class="errorCode">{{ $route.params.errorCode }}</h1>
-            <h2 class="my-3 headline ">Sorry, the server is down.</h2>
+            <h2 class="my-3 headline ">{{ errorMessage }}</h2>
             <div>
               <v-btn color="secondary" @click="$router.push({ name: 'Dashboard' })">Go To Dashboard</v-btn>
             </div>
@@ -16,7 +16,21 @@
 
 <script>
 export default {
-
+  computed: {
+    errorMessage() {
+      const errorCode = this.$route.params.errorCode
+      switch (errorCode) {
+        case '403':
+          return 'Sorry, you are not authorized to access this page.'
+        case '404':
+          return 'Sorry, the page you are looking for could not be found.'
+        case '500':
+          return 'Sorry, the server is down.'
+        default:
+          return 'Sorry, an unexpected error has occurred.'
+      }
+    }
+  }
 }
 </script>
 

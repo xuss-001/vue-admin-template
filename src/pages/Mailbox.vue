@@ -34,7 +34,7 @@
               v-else
               :key="item.title"
               avatar
-              @click="openDetail"
+              @click="openDetail(item)"
             >
               <v-list-tile-avatar>
                 <img :src="item.avatar">
@@ -45,9 +45,8 @@
                 <v-list-tile-sub-title v-html="item.subtitle"></v-list-tile-sub-title>
               </v-list-tile-content>
                 <v-list-tile-action>
-                  <!-- <v-list-tile-action-text>{{ formatDate(item.created_at) }}</v-list-tile-action-text> -->
-                  <v-icon v-if="!item.isStarred" @click="item.isStarred = !item.isStarred" color="grey lighten-1" >star_border</v-icon>
-                  <v-icon v-else @click="item.isStarred = !item.isStarred" color="yellow darken-2">star</v-icon>
+                  <v-icon v-if="!item.isStarred" @click.stop="item.isStarred = !item.isStarred" color="grey lighten-1" >star_border</v-icon>
+                  <v-icon v-else @click.stop="item.isStarred = !item.isStarred" color="yellow darken-2">star</v-icon>
                 </v-list-tile-action>
             </v-list-tile>
           </template>
@@ -55,6 +54,26 @@
       </v-card>
       </v-flex>
     </v-layout>
+
+    <v-dialog v-model="showDetail" max-width="500">
+      <v-card>
+        <v-card-title class="headline">{{ selectedMail?.title }}</v-card-title>
+        <v-card-text>
+          <v-list-tile>
+            <v-list-tile-avatar>
+              <img :src="selectedMail?.avatar">
+            </v-list-tile-avatar>
+            <v-list-tile-content>
+              <v-list-tile-sub-title v-html="selectedMail?.subtitle"></v-list-tile-sub-title>
+            </v-list-tile-content>
+          </v-list-tile>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" flat @click="showDetail = false">Close</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 
@@ -99,14 +118,15 @@ export default {
           subtitle: "<span class='text--primary'>Britta Holt</span> &mdash; We should eat this: Grate, Squash, Corn, and tomatillo Tacos.",
         }
       ],
+      showDetail: false,
+      selectedMail: null
     }
   },
 
   methods: {
-    openDetail() {
-      const vm = this;
-
-      
+    openDetail(item) {
+      this.selectedMail = item
+      this.showDetail = true
     }
   }
 }

@@ -2,18 +2,8 @@
   <v-carousel :cycle="false">
       <v-carousel-item
         v-for="(item,i) in items"
-        :key="i">
-        <div>
-          <div align="center" class="carousel-item">
-            sub
-          </div>
-          <div align="center" class="carousel-item">
-            message
-          </div>
-          <div align="center" class="carousel-item">
-            sup
-          </div>
-        </div>
+        :key="i"
+        :src="item.src">
       </v-carousel-item>
     </v-carousel>
 </template>
@@ -42,8 +32,7 @@ export default {
 </script>
 
 <style scoped>
-  carousel-item {
+  .carousel-item {
     width: 33%;
   }
-
 </style>
