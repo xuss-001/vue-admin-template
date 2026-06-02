@@ -6,7 +6,7 @@
             <h1 class="errorCode">{{ $route.params.errorCode }}</h1>
             <h2 class="my-3 headline ">{{ errorMessage }}</h2>
             <div>
-              <v-btn color="secondary" @click="$router.push({ name: 'Dashboard' })">Go To Dashboard</v-btn>
+              <v-btn color="secondary" @click="$router.push({ name: 'Dashboard' })">{{ $t('goToDashboard') }}</v-btn>
             </div>
           </div>
         </v-layout>
@@ -19,16 +19,13 @@ export default {
   computed: {
     errorMessage() {
       const errorCode = this.$route.params.errorCode
-      switch (errorCode) {
-        case '403':
-          return 'Sorry, you are not authorized to access this page.'
-        case '404':
-          return 'Sorry, the page you are looking for could not be found.'
-        case '500':
-          return 'Sorry, the server is down.'
-        default:
-          return 'Sorry, an unexpected error has occurred.'
+      const keyMap = {
+        '403': 'error403',
+        '404': 'error404',
+        '500': 'error500'
       }
+      const key = keyMap[errorCode] || 'errorDefault'
+      return this.$t(key)
     }
   }
 }

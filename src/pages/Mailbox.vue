@@ -55,30 +55,17 @@
       </v-flex>
     </v-layout>
 
-    <v-dialog v-model="showDetail" max-width="500">
-      <v-card>
-        <v-card-title class="headline">{{ selectedMail?.title }}</v-card-title>
-        <v-card-text>
-          <v-list-tile>
-            <v-list-tile-avatar>
-              <img :src="selectedMail?.avatar">
-            </v-list-tile-avatar>
-            <v-list-tile-content>
-              <v-list-tile-sub-title v-html="selectedMail?.subtitle"></v-list-tile-sub-title>
-            </v-list-tile-content>
-          </v-list-tile>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" flat @click="showDetail = false">Close</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <mail-detail-dialog v-model="showDetail" :mail="selectedMail" />
   </v-container>
 </template>
 
 <script>
+import MailDetailDialog from '@/components/MailDetailDialog'
+
 export default {
+  components: {
+    MailDetailDialog
+  },
   data() {
     return {
       items: [

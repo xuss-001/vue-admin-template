@@ -11,6 +11,11 @@
     "snackbar": "Imbissbude",
     "authorization": "Genehmigung",
     "login": "Anmeldung",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "error403": "Entschuldigung, Sie sind nicht berechtigt, auf diese Seite zuzugreifen.",
+    "error404": "Entschuldigung, die gesuchte Seite konnte nicht gefunden werden.",
+    "error500": "Entschuldigung, der Server ist ausgefallen.",
+    "errorDefault": "Entschuldigung, ein unerwarteter Fehler ist aufgetreten.",
+    "goToDashboard": "Zum Dashboard gehen"
 }
   

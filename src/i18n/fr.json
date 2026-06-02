@@ -11,6 +11,11 @@
     "snackbar": "Snackbar",
     "authorization": "Autorisation",
     "login": "S'identifier",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "error403": "Désolé, vous n'êtes pas autorisé à accéder à cette page.",
+    "error404": "Désolé, la page que vous recherchez est introuvable.",
+    "error500": "Désolé, le serveur est en panne.",
+    "errorDefault": "Désolé, une erreur inattendue s'est produite.",
+    "goToDashboard": "Aller au tableau de bord"
 }
   

@@ -19,6 +19,11 @@
     "widgetHigherYesterday": "dün {0} daha yüksek",
     "widgetBeforeTax": "{0} vergi öncesi",
     "widgetAverageDuration": "{0} ortalama süre",
-    "widgetAverageTime": "{0} ortalama süre"
+    "widgetAverageTime": "{0} ortalama süre",
+    "error403": "Üzgünüz, bu sayfaya erişim yetkiniz yok.",
+    "error404": "Üzgünüz, aradığınız sayfa bulunamadı.",
+    "error500": "Üzgünüz, sunucu çöktü.",
+    "errorDefault": "Üzgünüz, beklenmeyen bir hata oluştu.",
+    "goToDashboard": "Gösterge Paneline Git"
 }
   

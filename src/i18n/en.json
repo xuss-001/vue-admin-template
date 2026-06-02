@@ -19,5 +19,10 @@
   "widgetHigherYesterday": "{0} higher yesterday",
   "widgetBeforeTax": "{0} before tax",
   "widgetAverageDuration": "{0} average duration",
-  "widgetAverageTime": "{0}  on average time"
+  "widgetAverageTime": "{0}  on average time",
+  "error403": "Sorry, you are not authorized to access this page.",
+  "error404": "Sorry, the page you are looking for could not be found.",
+  "error500": "Sorry, the server is down.",
+  "errorDefault": "Sorry, an unexpected error has occurred.",
+  "goToDashboard": "Go To Dashboard"
 }
