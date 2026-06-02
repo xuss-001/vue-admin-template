@@ -54,8 +54,8 @@ export default {
   data() {
     return {
       loading: false,
-      userEmail: 'admin@yopmail.com',
-      password: '123456',
+      userEmail: this.$root.userEmail,
+      password: this.$root.userPassword,
       hidePassword: true,
       error: false,
       showResult: false,
@@ -63,6 +63,15 @@ export default {
       rules: {
         required: value => !!value || 'Required.'
       }
+    }
+  },
+
+  watch: {
+    userEmail() {
+      this.error = false;
+    },
+    password() {
+      this.error = false;
     }
   },
 

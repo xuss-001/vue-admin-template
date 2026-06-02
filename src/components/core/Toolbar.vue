@@ -349,7 +349,7 @@ export default {
     setUpSettings() {
       const vm = this;
 
-      if (vm.userEmail === null || vm.password === null || vm.passwordConfirm === null) {
+      if (!vm.userEmail || !vm.password || !vm.passwordConfirm) {
 
         vm.result = "Email and Password can't be null.";
         vm.showResult = true;
@@ -416,6 +416,6 @@ export default {
     width: 235px;
     margin-right: 10px;
   }
-  
-  
+
+
 </style>
