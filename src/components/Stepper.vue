@@ -96,9 +96,13 @@
             Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.
             Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.Nostrud exercitation commodo consequat.
         </p>
-        <v-checkbox label="I read agreement and i have not any objection."></v-checkbox>
+        <v-checkbox
+          v-model="agreement"
+          :rules="[v => !!v || 'You must read and agree to continue']"
+          label="I read agreement and i have not any objection."
+          required></v-checkbox>
 
-        <v-btn @click="step=1">continue</v-btn>
+        <v-btn :disabled="!agreement" @click="step=1">continue</v-btn>
       </v-stepper-content>
     </v-stepper-items>
   </v-stepper>
@@ -132,7 +136,8 @@
         cardHolderName: '',
         cardNumber: '',
         cvc: '',
-        phoneNumber: ''
+        phoneNumber: '',
+        agreement: false
       }
     },
 
@@ -144,6 +149,11 @@
       },
       clear () {
         this.$refs.form.reset()
+        this.cardHolderName = ''
+        this.cardNumber = ''
+        this.cvc = ''
+        this.phoneNumber = ''
+        this.agreement = false
       }
     }
   }
