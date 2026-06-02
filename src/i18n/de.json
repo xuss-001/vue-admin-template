@@ -11,6 +11,8 @@
     "snackbar": "Imbissbude",
     "authorization": "Genehmigung",
     "login": "Anmeldung",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "calendarUntitledEvent": "Unbenannte Veranstaltung",
+    "calendarCreateEventOn": "Möchten Sie eine Veranstaltung am folgenden Datum erstellen"
 }
   

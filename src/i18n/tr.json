@@ -19,6 +19,8 @@
     "widgetHigherYesterday": "dün {0} daha yüksek",
     "widgetBeforeTax": "{0} vergi öncesi",
     "widgetAverageDuration": "{0} ortalama süre",
-    "widgetAverageTime": "{0} ortalama süre"
+    "widgetAverageTime": "{0} ortalama süre",
+    "calendarUntitledEvent": "Başlıksız Etkinlik",
+    "calendarCreateEventOn": "Şu tarihte etkinlik oluşturmak istiyor musunuz"
 }
   

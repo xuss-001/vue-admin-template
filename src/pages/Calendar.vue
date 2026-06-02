@@ -30,8 +30,8 @@
     <v-dialog
       v-model="dialogCreateEvent"
       max-width="525">
-      <v-card v-if="createEventDate">
-        <v-card-title class="headline">Do you want to create event on {{ createEventDate.toLocaleDateString() }} ?</v-card-title>
+      <v-card v-if="dialogCreateEvent">
+        <v-card-title class="headline">{{ $t('calendarCreateEventOn') }} {{ createEventDate.toLocaleDateString() }} ?</v-card-title>
 
         <v-card-text>
           <v-text-field
@@ -71,7 +71,7 @@
           <v-btn
             color="green darken-1"
             flat="flat"
-            @click="dialogCreateEvent = false">
+            @click="closeCreateDialog()">
             Disagree
           </v-btn>
 
@@ -174,6 +174,14 @@ export default {
   },
 
   methods: {
+    formatDate(date) {
+      const d = new Date(date);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    },
+
     eventClick($event) {
       const vm = this;
 
@@ -185,19 +193,12 @@ export default {
     dayClick($event) {
       const vm = this;
 
-      vm.dialogCreateEvent = true;
-
       vm.createEventDate = $event;
+      vm.dialogCreateEvent = true;
     },
 
-    createEvent() {
+    closeCreateDialog() {
       const vm = this;
-
-      vm.events.push({
-        title: vm.newEventTitle || 'Untitled Event',
-        start: vm.createEventDate,
-        cssClass: vm.selectedEventClass || ''
-      });
 
       vm.newEventTitle = '';
       vm.selectedEventClass = '';
@@ -206,6 +207,18 @@ export default {
       vm.$nextTick(() => {
         vm.createEventDate = null;
       });
+    },
+
+    createEvent() {
+      const vm = this;
+
+      vm.events.push({
+        title: vm.newEventTitle || vm.$t('calendarUntitledEvent'),
+        start: vm.formatDate(vm.createEventDate),
+        cssClass: vm.selectedEventClass || ''
+      });
+
+      vm.closeCreateDialog();
     }
   }
 }

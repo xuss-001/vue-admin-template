@@ -11,6 +11,8 @@
     "snackbar": "スナックバー",
     "authorization": "認可",
     "login": "ログインする",
-    "users": "ユーザー"
+    "users": "ユーザー",
+    "calendarUntitledEvent": "無題のイベント",
+    "calendarCreateEventOn": "以下の日付にイベントを作成しますか"
 }
   

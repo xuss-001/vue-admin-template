@@ -11,6 +11,8 @@
     "snackbar": "Snackbar",
     "authorization": "Autorisation",
     "login": "S'identifier",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "calendarUntitledEvent": "Événement sans titre",
+    "calendarCreateEventOn": "Voulez-vous créer un événement le"
 }
   

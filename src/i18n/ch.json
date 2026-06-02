@@ -11,6 +11,8 @@
     "snackbar": "小吃店",
     "authorization": "授权书",
     "login": "登录",
-    "users": "用户数"
+    "users": "用户数",
+    "calendarUntitledEvent": "未命名事件",
+    "calendarCreateEventOn": "是否要在以下日期创建事件"
 }
   
