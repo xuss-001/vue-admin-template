@@ -121,7 +121,7 @@ export default {
       mode: '',
       timeout: 2000,
       content: 'I\'m cool snackbar..',
-      color: 'undefined'
+      color: null
     }
   }
 }

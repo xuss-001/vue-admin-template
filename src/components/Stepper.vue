@@ -57,22 +57,22 @@
             <v-layout flex wrap row>
               <v-flex d-flex lg6>
                 <v-text-field
-                  v-model="email"
+                  v-model="cardHolderName"
                   label="Card Holder Name" />
               </v-flex>
               <v-flex d-flex lg6>
                 <v-text-field
-                  v-model="email"
+                  v-model="cardNumber"
                   label="Card Number" />
               </v-flex>
               <v-flex d-flex lg6>
                 <v-text-field
-                  v-model="email"
+                  v-model="cvc"
                   label="CVC" />
               </v-flex>
               <v-flex d-flex lg6>
                 <v-text-field
-                  v-model="email"
+                  v-model="phoneNumber"
                   label="Phone Number" />
               </v-flex>
               <v-flex d-flex lg2></v-flex>
@@ -128,17 +128,19 @@
           'Item 4'
         ],
         checkbox: false,
-        date: new Date().toISOString().substr(0, 10)
+        date: new Date().toISOString().substring(0, 10),
+        cardHolderName: '',
+        cardNumber: '',
+        cvc: '',
+        phoneNumber: ''
       }
     },
 
     methods: {
       submit () {
         if (this.$refs.form.validate()) {
-
+          this.step = 2;
         }
-
-        this.step = 2;
       },
       clear () {
         this.$refs.form.reset()
