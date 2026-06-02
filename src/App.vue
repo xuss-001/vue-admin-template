@@ -7,7 +7,9 @@
           <navigation :toggle="drawer"/>
           <v-content>
             <breadcrumbs />
-            <router-view/>
+            <keep-alive>
+              <router-view/>
+            </keep-alive>
             <page-footer />
           </v-content>
         </div>

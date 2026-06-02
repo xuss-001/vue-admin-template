@@ -30,7 +30,7 @@
     <v-dialog
       v-model="dialogCreateEvent"
       max-width="525">
-      <v-card v-if="dialogCreateEvent">
+      <v-card v-if="createEventDate">
         <v-card-title class="headline">Do you want to create event on {{ createEventDate.toLocaleDateString() }} ?</v-card-title>
 
         <v-card-text>
@@ -96,75 +96,77 @@
 export default {
   data() {
     var d = new Date();
-    
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+
     return {
       dialog: false,
       dialogCreateEvent: false,
-      newEventTitle: null,
+      newEventTitle: '',
       createEventDate: null,
-      selectedEventClass: null,
+      selectedEventClass: '',
       selectedEvent: null,
       events: [
         {
           title : 'Test',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-01`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-03`,
+          start : `${y}-${m}-01`,
+          end : `${y}-${m}-03`,
           cssClass : 'event-item-caution',
         },
         {
           title : 'Meeting',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-05`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-07`,
+          start : `${y}-${m}-05`,
+          end : `${y}-${m}-07`,
           cssClass : 'event-item-trip'
         },
         {
           title : 'Europe Trip',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-03`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-07`,
+          start : `${y}-${m}-03`,
+          end : `${y}-${m}-07`,
           cssClass : 'event-item-warning'
         },
         {
           title : 'Event',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-12`,
+          start : `${y}-${m}-12`,
           cssClass : 'event-item-meeting'
         },
         {
           title : 'Event',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-16`,
+          start : `${y}-${m}-16`,
           cssClass : 'event-item-meeting'
         },
         {
           title : 'Europe Trip',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-20`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-23`,
+          start : `${y}-${m}-20`,
+          end : `${y}-${m}-23`,
           cssClass : 'event-item-caution'
         },
 
         {
           title : 'Test',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-05`,
+          start : `${y}-${m}-05`,
           cssClass : 'event-item-caution'
         },
         {
           title : 'Test',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-27`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-28`,
+          start : `${y}-${m}-27`,
+          end : `${y}-${m}-28`,
           cssClass : 'event-item-meeting'
         },
         {
           title : 'Test',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-17`,
-          end : `${d.getFullYear()}-${d.getMonth()+1}-19`,
+          start : `${y}-${m}-17`,
+          end : `${y}-${m}-19`,
           cssClass : 'event-item-trip'
         },
         {
           title : 'Event example',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-08`,
+          start : `${y}-${m}-08`,
           cssClass : 'event-item-meeting'
         },
         {
           title : 'Event example',
-          start : `${d.getFullYear()}-${d.getMonth()+1}-16`,
+          start : `${y}-${m}-16`,
           cssClass : 'event-item-meeting'
         }
       ]
@@ -192,14 +194,18 @@ export default {
       const vm = this;
 
       vm.events.push({
-        title: vm.newEventTitle ? vm.newEventTitle : 'Sample Event',
+        title: vm.newEventTitle || 'Untitled Event',
         start: vm.createEventDate,
-        cssClass: vm.selectedEventClass ? vm.selectedEventClass : null
+        cssClass: vm.selectedEventClass || ''
       });
 
-      vm.createEventDate = null;
       vm.newEventTitle = '';
+      vm.selectedEventClass = '';
       vm.dialogCreateEvent = false;
+
+      vm.$nextTick(() => {
+        vm.createEventDate = null;
+      });
     }
   }
 }
