@@ -87,22 +87,65 @@
     <full-calendar
       :events="events"
       :lang="calendarLang"
+      :month-names="calendarMonthNames"
+      :week-names="calendarWeekNames"
+      :title-format="calendarTitleFormat"
       @eventClick="eventClick($event)"
       @dayClick="dayClick($event)"/>
   </div>
 </template>
 
 <script>
+const calendarLocales = {
+  en: {
+    weekNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    titleFormat: 'MMMM yyyy'
+  },
+  ch: {
+    weekNames: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    titleFormat: 'yyyy年MM月'
+  },
+  fr: {
+    weekNames: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+    monthNames: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+    titleFormat: 'MMMM yyyy'
+  },
+  de: {
+    weekNames: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+    monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    titleFormat: 'MMMM yyyy'
+  },
+  ja: {
+    weekNames: ['日', '月', '火', '水', '木', '金', '土'],
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    titleFormat: 'yyyy年MM月'
+  },
+  tr: {
+    weekNames: ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
+    monthNames: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+    titleFormat: 'MMMM yyyy'
+  }
+};
+
 export default {
   computed: {
     calendarLang() {
       const localeMap = {
-        ch: 'zh',
-        fr: 'fr',
-        en: 'en'
+        ch: 'zh'
       };
       const currentLocale = this.$i18n.locale;
-      return localeMap[currentLocale] || 'en';
+      return localeMap[currentLocale] || currentLocale;
+    },
+    calendarMonthNames() {
+      return (calendarLocales[this.$i18n.locale] || calendarLocales.en).monthNames;
+    },
+    calendarWeekNames() {
+      return (calendarLocales[this.$i18n.locale] || calendarLocales.en).weekNames;
+    },
+    calendarTitleFormat() {
+      return (calendarLocales[this.$i18n.locale] || calendarLocales.en).titleFormat;
     }
   },
   data() {

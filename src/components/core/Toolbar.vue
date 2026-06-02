@@ -108,7 +108,8 @@
 
                 <v-flex xs12 xs6 md11>
                   <v-switch
-                    label="Email Notification"                    color="success"
+                    label="Email Notification"
+                    color="success"
                     v-model="switchEmailNotification" />
                 </v-flex>
 
@@ -415,6 +416,6 @@ export default {
     width: 235px;
     margin-right: 10px;
   }
-
-
+  
+  
 </style>
