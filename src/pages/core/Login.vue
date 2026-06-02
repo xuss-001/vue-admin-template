@@ -54,8 +54,8 @@ export default {
   data() {
     return {
       loading: false,
-      userEmail: this.$root.userEmail,
-      password: this.$root.userPassword,
+      userEmail: '',
+      password: '',
       hidePassword: true,
       error: false,
       showResult: false,
@@ -66,13 +66,9 @@ export default {
     }
   },
 
-  watch: {
-    userEmail() {
-      this.error = false;
-    },
-    password() {
-      this.error = false;
-    }
+  created() {
+    this.userEmail = this.$root.userEmail;
+    this.password = this.$root.userPassword;
   },
 
   methods: {
@@ -86,6 +82,8 @@ export default {
 
         return;
       }
+
+      vm.error = false;
 
       if (vm.userEmail === vm.$root.userEmail && vm.password === vm.$root.userPassword) {
         vm.$router.push({ name: 'Dashboard' });

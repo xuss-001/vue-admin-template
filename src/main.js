@@ -49,7 +49,8 @@ new Vue({
   data: {
     themeColor: '#1D2939',
     userEmail: 'admin@yopmail.com',
-    userPassword: '123456'
+    userPassword: '123456',
+    emailNotification: false
   },
 
   methods: {

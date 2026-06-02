@@ -110,7 +110,7 @@
                   <v-switch
                     label="Email Notification"
                     color="success"
-                    v-model="switchEmailNotification" />
+                    v-model="$root.emailNotification" />
                 </v-flex>
 
                 <v-flex xs12 xs6 md1 />
@@ -237,7 +237,6 @@ export default {
       rating: null,
       dialog: false,
       dialogSettings: false,
-      switchEmailNotification: true,
       showPassword: null,
       showPasswordConfirm: null,
       userEmail: null,
@@ -369,7 +368,8 @@ export default {
       vm.$root.userEmail = vm.userEmail;
       vm.$root.userPassword = vm.password;
 
-      vm.result = "Email and password changed succesfully.";
+      const notificationStatus = vm.$root.emailNotification ? 'enabled' : 'disabled';
+      vm.result = `Settings saved. Email notification ${notificationStatus}.`;
       vm.showResult = true;
 
       vm.dialogSettings = false;
