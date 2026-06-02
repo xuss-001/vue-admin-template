@@ -1,4 +1,11 @@
 <template>
+  <v-snackbar
+    v-model="showError"
+    :timeout="3000"
+    color="error"
+    top>
+    {{ errorMessage }}
+  </v-snackbar>
   <v-data-table
     class="table"
     :headers="headers"
@@ -16,7 +23,6 @@
       <td class="text-xs-left">{{ props.item.phone }}</td>
       <td class="text-xs-left">{{ props.item.company.name }}</td>
       <td class="text-xs-left">{{ props.item.website }}</td>
-      <!-- <td class="text-xs-left">{{ props.item.address.city }}</td> -->
     </template>
   </v-data-table>
 </template>
@@ -36,45 +42,47 @@ export default {
   data() {
     return {
       users: [],
+      showError: false,
+      errorMessage: '',
       headers: [
         {
-          value: 'Avatar',
+          value: 'avatar',
           align: 'left',
           sortable: false
         },
         {
           text: 'Name',
-          value: 'Name',
+          value: 'name',
           align: 'left',
           sortable: true
         },
         {
           text: 'User Name',
-          value: 'Username',
+          value: 'username',
           align: 'left',
           sortable: true
         },
         {
           text: 'Email',
-          value: 'Email',
+          value: 'email',
           align: 'left',
           sortable: true
         },
         {
           text: 'Phone',
-          value: 'Phone',
+          value: 'phone',
           align: 'left',
           sortable: true
         },
         {
           text: 'Company',
-          value: 'Company',
+          value: 'company.name',
           align: 'left',
           sortable: true
         },
         {
           text: 'Website',
-          value: 'Website',
+          value: 'website',
           align: 'left',
           sortable: true
         }
@@ -96,6 +104,9 @@ export default {
       var result = response && response.data;
 
       vm.users = result;
+    }).catch(() => {
+      vm.errorMessage = 'Failed to load user data. Please try again later.';
+      vm.showError = true;
     });
   }
 }

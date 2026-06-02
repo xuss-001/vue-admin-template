@@ -1,5 +1,12 @@
 <template>
   <v-card>
+    <v-snackbar
+      v-model="showError"
+      :timeout="3000"
+      color="error"
+      top>
+      {{ errorMessage }}
+    </v-snackbar>
     <v-card-title class="secondary white--text headline">
       User Directory
     </v-card-title>
@@ -93,7 +100,9 @@
       active: [],
       avatar: null,
       open: [],
-      users: []
+      users: [],
+      showError: false,
+      errorMessage: ''
     }),
 
     computed: {
@@ -120,11 +129,16 @@
 
     methods: {
       fetchUsers (item) {
+        const vm = this;
 
-        return fetch('https://jsonplaceholder.typicode.com/users')
-          .then(res => res.json())
-          .then(json => (item.children.push(...json)))
-          .catch(err => console.warn(err))
+        return vm.axios.get('https://jsonplaceholder.typicode.com/users')
+          .then(response => {
+            item.children.push(...response.data);
+          })
+          .catch(() => {
+            vm.errorMessage = 'Failed to load user directory. Please try again later.';
+            vm.showError = true;
+          });
       },
       randomAvatar () {
         this.avatar = avatars[Math.floor(Math.random() * avatars.length)]

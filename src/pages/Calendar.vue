@@ -86,7 +86,7 @@
     </v-dialog>
     <full-calendar
       :events="events"
-      locale="en"
+      :lang="calendarLang"
       @eventClick="eventClick($event)"
       @dayClick="dayClick($event)"/>
   </div>
@@ -94,6 +94,17 @@
 
 <script>
 export default {
+  computed: {
+    calendarLang() {
+      const localeMap = {
+        ch: 'zh',
+        fr: 'fr',
+        en: 'en'
+      };
+      const currentLocale = this.$i18n.locale;
+      return localeMap[currentLocale] || 'en';
+    }
+  },
   data() {
     var d = new Date();
     
